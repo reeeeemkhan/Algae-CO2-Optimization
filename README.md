@@ -1,2 +1,37 @@
-# Algae-CO2-Optimization
-An ESP32-based algae photobioreactor that monitors CO2 exchange to automatically adjust light, airflow, and cooling conditions in a closed-loop system.
+# Carbon Dioxide Reduction Through an Optimized, Closed-Loop Algae Photobioreactor System: Design and Evaluation
+
+ESP32-based --> Embedded Systems --> FeedBack Control
+
+## 1. Introduction & Background - Climate Problem and Potential Solution
+
+  The growing carbon-dioxide levels in the atmosphere are beginning to catalyze irreversible ramifications on the environment and public health. The change in Earth's climate is primarily due to greenhouse gases (GHGs) in the atmosphere. Carbon dioxide is the largest contributor to human-caused greenhouse gas emissions.
+
+  Over the past decade, atmospheric carbon dioxide concentrations have increased by approximately 2.6 parts per million (ppm) annually. However, NOAA reported an increase of 2.75 ppm of carbon dioxide during 2024, which is the largest one-year increase in its global record. In 2024, the global atmospheric average reached 422.8 ppm, and preliminary estimates place the 2025 average at approximately 425.6 ppm.
+
+  Earth has already experienced substantial warming compared to the pre-industrial era. The World Meteorological Organization estimated that the global average temperature in 2025 was approximately 1.44°C above the 1850-1900 average. If action to mitigate climate change does not offset the greenhouse gases that we continue to produce, the economic, agricultural, environmental, and health related reprecussions will be extremely detrimental to human survival and the planet's overall wellbeing.
+
+
+  ### Why Algae?
+  Algae is a promising biological approach to removing carbon dioxide through photosynthesis. They are among the most efficient photosynthetic organisms on Earth. Algae accounts for over 50% of the world's photosynthesis. Algae comes in many different shapes and sizes, and especially macroalgae is not maintenance. 
+
+  My initial research focused on microalgae, particularly Chlorella vulgaris, because of its potential applications in carbon dioxide capture. However, microalgae cultivation and analysis would have required equipment and biological monitoring capabilities that were not relatively available to me, including microscopy.
+
+  For the physical prototype, I chose Chaetomorpha, which is a marine macroalga commonly known as chaeto. Macroalgae was more accessible and could be observed and handled without specialized microscopy. Chaeto has very rapid carbon intake, and does not have a tendency to become sexual, release spores and crash (such as Caulerpa algae).
+
+  This algae photobioreactor explores whether a closed-loop technological system can work in tandem and enhance an existing biological process rather than attempting to replace it. The reactor uses approximately 3L of saltwater and an initially measured 677g wet mass of chaeto.
+
+## 2. Business Case - A Biological Solution for an Urbanized World
+
+  ### The issue with Relying Solely on Trees
+  Trees are an extremely important part of reducing carbon dioxide in the atmosphere. However, I do not believe that planting trees alone with be sufficient to address the scale of our climate crisis.
+  
+  Trees require significant land, time to mature, and long-term maintenance. Meanwhile, modern society increasingly depends on concrete infrastructure (roads, buildings, transportation networks, densely populated cities). Realistically, we cannot expect society to replace enough of that infrastructure with forests to help reverse climate change.
+
+  With everything that we are doing, it is not enough to reverse or cancel out the emissions. According to preliminary assessments, Canada is not on track to reach our 2050 net-zero goal. Additionally, we are 20 years behind schedule on the 2030 target under current policies. Projections estimate that 2040 emissions will be at least 202 million tonnes above the net-zero track. 
+
+  ### Proposed Solution
+  Algae bioreactors offer a potential method of incorporating biological carbon dioxide processing into environments where planting trees is impractical. Unlike trees, algae does not require soil or a large area of open land. It can be cultivated inside contained systems that may be incorporated into indoor and outdoor structures. Depending on their design, bioreactors could fit within buildings, offices, transportation facilities, industrial environments, and other urban infrastructure.
+
+
+
+  
