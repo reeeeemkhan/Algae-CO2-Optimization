@@ -30,8 +30,32 @@ ESP32-based --> Embedded Systems --> FeedBack Control
   With everything that we are doing, it is not enough to reverse or cancel out the emissions. According to preliminary assessments, Canada is not on track to reach our 2050 net-zero goal. Additionally, we are 20 years behind schedule on the 2030 target under current policies. Projections estimate that 2040 emissions will be at least 202 million tonnes above the net-zero track. 
 
   ### Proposed Solution
-  Algae bioreactors offer a potential method of incorporating biological carbon dioxide processing into environments where planting trees is impractical. Unlike trees, algae does not require soil or a large area of open land. It can be cultivated inside contained systems that may be incorporated into indoor and outdoor structures. Depending on their design, bioreactors could fit within buildings, offices, transportation facilities, industrial environments, and other urban infrastructure.
+  Algae bioreactors offer a potential method of incorporating biological carbon dioxide processing into environments where planting trees is impractical. 
+  
+  Unlike trees, algae does not require soil or a large area of open land. It can be cultivated inside contained systems that may be incorporated into indoor and outdoor structures. Algae also does not take months to grow, so it can be implemented efficiently.
+  
+  Additionally, bioreactors could fit within buildings, offices, transportation facilities, industrial environments, and other urban infrastructure depending on their design. This is because an algae bioreactor can be placed anywhere as it does not need to be connected to a plot of soil. 
 
+  Another benefit is the bioreactor requires less maintenance because the closed-loop system will constantly monitor and adapt conditions in order to maximize CO2 reduction automatically.
 
+  The primary goal of this algae bioreactor is to develop an additional carbon-management technology that works alongside the infrastructure society already depends on. 
+
+  #### Small-Scale application: Biological Air Purifier
+
+  At a small scale, one possible application is a compact biological air processing device. Standard HEPA filters trap airborne particles like dust and allergens without reducing CO2 in the air, whereas algae bioreactors actively absorb CO2 and can be paired with mechanical filters for broader air cleaning.
+
+  Room air would be circulated through the optimized bioreactor, which would return treated air into the surrounding environment. **Possible applications include:**
+  - Homes                            - Classrooms
+  - Offices                          - Other occupied indoor spaces
+
+    This is a proposed application. A practical device would not replace appropriate ventliation or conventional filtration. Most algae-based air purifiers without an optimized system use spirulina as 
+
+ 
+  
+  
+
+  
+
+  
 
   
