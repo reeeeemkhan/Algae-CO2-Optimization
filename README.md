@@ -44,11 +44,49 @@ ESP32-based --> Embedded Systems --> FeedBack Control
 
   At a small scale, one possible application is a compact biological air processing device. Standard HEPA filters trap airborne particles like dust and allergens without reducing CO2 in the air, whereas algae bioreactors actively absorb CO2 and can be paired with mechanical filters for broader air cleaning.
 
-  Room air would be circulated through the optimized bioreactor, which would return treated air into the surrounding environment. **Possible applications include:**
-  - Homes                            - Classrooms
-  - Offices                          - Other occupied indoor spaces
+  Room air would be circulated through the optimized bioreactor, which would return treated air into the surrounding environment. 
+  **Possible applications include:**
+  - Homes
+  - Classrooms
+  - Offices                          
+  - Other occupied indoor spaces
 
-    This is a proposed application. A practical device would not replace appropriate ventliation or conventional filtration. Most algae-based air purifiers without an optimized system use spirulina as 
+    This is a proposed application. A practical device would not replace appropriate ventilation or conventional filtration. Most current algae-based air purifiers are without an optimized closed-loop system, but they use spirulina to conduct photosynthesis as it consumes CO2 at higher rates per unit area than macroalgae. If I were to adapt my project to an air purifier design, I would use spirulina as well.
+
+    #### Long-Term application: Climate Mitigation
+
+    In the longer term, modular algae bioreactors could be integrated into urban infrastructure.
+    
+    **What would this look like?**
+    Enclosed algae system with an inlet and outlet for air. The current project is connected to a power outlet, but in the long term the design will function using batteries as it's sole power source. This means setup will become very flexible.
+    
+    **Possible applications include:**
+    - Installations in commercial and institutional spaces
+    - Biological carbon processing systems integrated into buildings
+    - Compact systems in locations with limited planting space
+    - Larger facilities designed around concentrated carbon dioxide sources.
+   
+    The advantage I want to investigate is the ability to control and potentially optimize the biological process within a compact physical footprint. However, carbon dioxide absorption is not automatically permanent carbon removal. Large-scale climate benefits would require efficient energy use, sustainable algae cultivation, and appropriate handling or the long term storage of carbon contained in harvested biomass.
+
+    ## 3. Research Question
+
+    **How does implementing a closed-loop control system that uses sensor feedback affect the efficiency and stability of carbon dioxide removal in an algae-based photobioreactor compared with fixed operating conditions?**
+
+    Objectives:
+    1. Identify how light intensity, airflow, and cooling conditions influence the measured CO2 performance of the reactor.
+    2. Design a feedback-control system that evaluates the effects of changing these variables
+    3. Compare automatic optimization with fixed operating conditions
+    4. Investigate whether a biological carbon-processing system can be made more efficient through automated environmental control.
+   
+       The algae system directly measures CO2 concentrations instead of oxygen production. Oxygen generation is part of the underlying photosynthetic process but its not independently quantified in this protoype.
+
+       ## 4. Hardware & Air System
+
+    
+
+    
+
+    
 
  
   
