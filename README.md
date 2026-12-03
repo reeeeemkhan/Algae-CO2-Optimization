@@ -81,7 +81,24 @@ ESP32-based --> Embedded Systems --> FeedBack Control
        The algae system directly measures CO2 concentrations instead of oxygen production. Oxygen generation is part of the underlying photosynthetic process but its not independently quantified in this protoype.
 
        ## 4. Hardware & Air System
+  The reactor is built around an ESP32 microcontroller, which acts as the brain of the system. It receives information from environmental sensors and sends commands to actuators that change the reactor's operating conditions.
 
+  ### Main Components
+
+  **Component**                       **Purpose**
+  ESP32 microcontroller               Processes measurements and executes the control algorithm
+  2 MH-Z19C CO2 sensors               Measure incoming and outgoing CO2
+  DS18B20 waterproof sensor           Measures water temperature
+  BH1750 light sensor                 Measures light intensity
+  LED grow lights                     Provide adjustable illumination
+  2 4xAA battery holder
+  MOSFET modules                      Electronically control LED brightness and cooling
+  Servo motor + air valve             Adjust rate of airflow
+  Air pump + airstone                 Deliver air and promote gas exchange
+  Saltwater reactor                   Contains algae
+  
+
+  
     
 
     
