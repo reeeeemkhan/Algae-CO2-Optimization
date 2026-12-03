@@ -23,7 +23,8 @@ const int CO2_2_RX = 32;
 const int CO2_2_TX = 33;
 
 // Recheck this offset by exposing both sensors to the same air
-const int CO2_1_OFFSET = 12;
+const int CO2_1_OFFSET = 0;
+const int DEFAULT_INLET_CO2_PPM = 990;
 
 // ===================== LIGHT / AIRFLOW =====================
 
@@ -117,19 +118,23 @@ void updateFan() {
 
   lastTempC = sensors.getTempCByIndex(0);
 
-  if (lastTempC == DEVICE_DISCONNECTED_C ||
-      isnan(lastTempC)) {
+if (lastTempC == DEVICE_DISCONNECTED_C ||
+    isnan(lastTempC)) {
 
-    thermalOverride = true;
-    safetyTriggeredDuringTrial = true;
-    actualFanOn = true;
+  // Temperature sensor disconnected
+  thermalOverride = false;
+  safetyTriggeredDuringTrial = true;
+  actualFanOn = false;
 
-    digitalWrite(FAN_PIN, HIGH);
+  // Turn fan OFF
+  digitalWrite(FAN_PIN, LOW);
 
-    Serial.println("TEMP SENSOR ERROR: FAN FORCED ON");
+  Serial.println("TEMP SENSOR ERROR: FAN OFF");
+  Serial.println("WARNING: TEMPERATURE PROTECTION UNAVAILABLE");
 
-    return;
-  }
+  return;
+}
+
 
   if (lastTempC >= FAN_FORCE_ON_C) {
     thermalOverride = true;
@@ -243,17 +248,35 @@ int readCO2(HardwareSerial &sensor) {
 
 // ===================== TAKE ONE READING =====================
 
+
 bool takeReading(float &difference) {
 
   updateFan();
 
   float lux = lightMeter.readLightLevel();
 
-  int inlet = readCO2(CO2Sensor1);
+  // SENSOR #1 NOW MEASURES OUTLET CO2
+  int sensor1Raw = readCO2(CO2Sensor1);
 
   delay(200);
 
-  int outlet = readCO2(CO2Sensor2);
+  // SENSOR #2 NOW MEASURES INLET CO2
+  int sensor2Raw = readCO2(CO2Sensor2);
+
+  bool outletValid = (sensor1Raw != -1);
+  bool inletValid = (sensor2Raw != -1);
+
+  // Apply original calibration to physical Sensor #1
+  int outlet = outletValid
+    ? sensor1Raw - CO2_1_OFFSET
+    : -1;
+
+  // Use historical room-air estimate if inlet fails
+  int inlet = inletValid
+    ? sensor2Raw
+    : DEFAULT_INLET_CO2_PPM;
+
+  // ===== PRINT ENVIRONMENTAL DATA =====
 
   Serial.print("t=");
   Serial.print(millis() / 1000);
@@ -282,16 +305,81 @@ bool takeReading(float &difference) {
     Serial.print("LOW");
   }
 
-  if (inlet == -1 || outlet == -1) {
+  // ===== REPORT SENSOR #1 =====
 
-    Serial.println(" | CO2 SENSOR ERROR: SKIPPED");
+  Serial.print(" | SENSOR 1 (OUT): ");
 
-  return false;
+  if (outletValid) {
+    Serial.print(outlet);
+    Serial.print(" ppm");
+  }
+  else {
+    Serial.print("ERROR");
   }
 
-  int correctedInlet = inlet - CO2_1_OFFSET;
+  // ===== REPORT SENSOR #2 =====
 
-  difference = (float)(correctedInlet - outlet);
+  Serial.print(" | SENSOR 2 (IN): ");
+
+  if (inletValid) {
+    Serial.print(inlet);
+    Serial.print(" ppm");
+  }
+  else {
+    Serial.print("ERROR - USING ");
+    Serial.print(DEFAULT_INLET_CO2_PPM);
+    Serial.print(" ppm ESTIMATE");
+  }
+
+  // ===== CHECK OUTLET SENSOR =====
+
+  if (!outletValid) {
+
+    Serial.println();
+    Serial.println(
+      "WARNING: OUTLET SENSOR #1 NOT WORKING"
+    );
+
+    Serial.println(
+      "Cannot calculate CO2 difference."
+    );
+
+    return false;
+  }
+
+  // ===== CALCULATE CO2 DIFFERENCE =====
+
+  difference = (float)(inlet - outlet);
+
+  Serial.print(" | delta=");
+  Serial.print(difference);
+  Serial.print(" ppm");
+
+  // ===== CHECK INLET SENSOR =====
+
+  if (!inletValid) {
+
+    Serial.println(
+      " | ESTIMATED ONLY"
+    );
+
+    Serial.println(
+      "WARNING: INLET SENSOR #2 NOT WORKING"
+    );
+
+    Serial.println(
+      "Using historical room CO2 estimate."
+    );
+
+    Serial.println(
+      "NOT VALID FOR OPTIMIZATION"
+    );
+
+    // Do not store estimated values as real data
+    return false;
+  }
+
+  // ===== STORE VERIFIED COMMUNICATION READINGS =====
 
   differenceHistory[historyPosition] = difference;
 
@@ -301,28 +389,23 @@ bool takeReading(float &difference) {
     historyCount++;
   }
 
+  // ===== CALCULATE ROLLING AVERAGE =====
+
   float sum = 0;
 
   for (int i = 0; i < historyCount; i++) {
     sum += differenceHistory[i];
   }
 
-  Serial.print(" | CO2 IN=");
-  Serial.print(correctedInlet);
+  float averageDifference = sum / historyCount;
 
-  Serial.print(" | OUT=");
-  Serial.print(outlet);
-
-  Serial.print(" | delta=");
-  Serial.print(difference);
-
-  Serial.print(" ppm | rolling=");
-  Serial.print(sum / historyCount);
-
+  Serial.print(" | rolling=");
+  Serial.print(averageDifference);
   Serial.println(" ppm");
 
   return true;
 }
+
 
 // ===================== MONITOR SYSTEM =====================
 
