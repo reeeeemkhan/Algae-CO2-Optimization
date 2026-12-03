@@ -215,7 +215,8 @@ The program uses temperature hysteresis to prevent constant switching:
   - testSketch.ino --> initial reactor prototype and sensor integration
   - finalOptimizationSketch.ino --> integrated light, airflow, and cooling optimization system
 
-    Results are 
+    The experimental data and 30 minute CO2 averages are documented separately.
+    [View Experimental Results] (results/README.md)
 
 
 
