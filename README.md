@@ -86,16 +86,16 @@ ESP32-based --> Embedded Systems --> FeedBack Control
   ### Main Components
 
   **Component**                       **Purpose**
-  ESP32 microcontroller               Processes measurements and executes the control algorithm
-  2 MH-Z19C CO2 sensors               Measure incoming and outgoing CO2
-  DS18B20 waterproof sensor           Measures water temperature
-  BH1750 light sensor                 Measures light intensity
-  LED grow lights                     Provide adjustable illumination
-  2 4xAA battery holder
-  MOSFET modules                      Electronically control LED brightness and cooling
-  Servo motor + air valve             Adjust rate of airflow
-  Air pump + airstone                 Deliver air and promote gas exchange
-  Saltwater reactor                   Contains algae
+  - ESP32 microcontroller               Processes measurements and executes the control algorithm
+  - 2 MH-Z19C CO2 sensors               Measure incoming and outgoing CO2
+  - DS18B20 waterproof sensor           Measures water temperature
+  - BH1750 light sensor                 Measures light intensity
+  - LED grow lights                     Provide adjustable illumination
+  - 2 4xAA battery holder
+  - MOSFET modules                      Electronically control LED brightness and cooling
+  - Servo motor + air valve             Adjust rate of airflow
+  - Air pump + airstone                 Deliver air and promote gas exchange
+  - Saltwater reactor                   Contains algae
   
 
   
