@@ -20,6 +20,13 @@ ESP32-based --> Embedded Systems --> FeedBack Control
 
   This algae photobioreactor explores whether a closed-loop technological system can work in tandem and enhance an existing biological process rather than attempting to replace it. The reactor uses approximately 3L of saltwater and an initially measured 677g wet mass of chaeto.
 
+  ## Why Implement a Closed-Loop System?
+  Many algae cultivation systems operate under fixed environmental conditions, assuming that one set of light, temperature, and airflow settings will consistently produce the best results. However, the conditions that maximize algae's photosynthetic efficiency can change over time as it is a living organism. 
+
+  The purpose of implementing a closed-loop system is to enhance an existing biological process through continuous feedback and optimization. It is to introduce the idea that we have become so evolved in our technology that we could use it to enhance natural photosynthetic systems in order to more effectively advance towards our climate goals. 
+  
+  Existing algae bioreactors are often designed for aquarium maintenance, where algae removes excess nutrients from water. I used a closed-loop control system to take this idea further and apply it to air purification, instead of relying on fixed operating codnditions.
+
 ## 2. Business Case - A Biological Solution for an Urbanized World
 
   ### The issue with Relying Solely on Trees
@@ -42,7 +49,7 @@ ESP32-based --> Embedded Systems --> FeedBack Control
 
   #### Small-Scale application: Biological Air Purifier
 
-  At a small scale, one possible application is a compact biological air processing device. Standard HEPA filters trap airborne particles like dust and allergens without reducing CO2 in the air, whereas algae bioreactors actively absorb CO2 and can be paired with mechanical filters for broader air cleaning.
+  At a small scale, one possible application is a compact biological air processing device. Standard HEPA filters trap airborne particles like dust and allergens without reducing CO2 in the air, whereas algae bioreactors actively absorb CO2 and can be paired with mechanical filters for broader air cleaning. 
 
   Room air would be circulated through the optimized bioreactor, which would return treated air into the surrounding environment. 
   **Possible applications include:**
@@ -118,8 +125,8 @@ The system uses three environmental controls, coordinated by a CO2 performance e
 
 ### System 1 --> Temperature
 
-Input: DS18B20 waterproof temperature sensor
-Actuator: Cooling fan
+**Input:** DS18B20 waterproof temperature sensor
+**Actuator:** Cooling fan
 
 The program uses temperature hysteresis to prevent constant switching:
 - At 28°C or higher, the fan is forced ON
@@ -130,8 +137,8 @@ The program uses temperature hysteresis to prevent constant switching:
 
   ### System 2 --> Light Intensity
 
-  Input: BH1750 light sensor and CO2 measurements
-  Actuator: Dimmable LED grow lights
+  **Input:** BH1750 light sensor and CO2 measurements
+  **Actuator:** Dimmable LED grow lights
 
   LED brightness is controlled using pulse-width modulation (PWM), which rapidly switches power ON and OFF to regulate brightness.
   **The optimizer tests these settings:**
@@ -141,6 +148,82 @@ The program uses temperature hysteresis to prevent constant switching:
   |LOW | 30|
   |MEDIUM | 90|
   |HIGH| 128|
+
+  The light sensor monitors illumination, while the CO2 measurements determine which brightness setting performs best. The program does not maintain a fixed lux target.
+
+  ### System 3 --> Airflow
+
+  **Input:** CO2 sensors
+  **Actuator:** Air pump with servo-controlled valve
+
+  The optimizer tests three airflow settings which were calibrated approximately using water displacement:
+
+  |Setting | Servo Angle | Airflow| 
+  |:---|---:|---:|
+  |HIGH | 0° | 0.223 L/min|
+  |MEDIUM | 90°| 0.144 L/min|
+  |LOW| 180°| 0.105 L/min|
+
+  The system compares flow-adjusted CO2 performance which accounts for both the concentration difference and the volume of air passing through the reactor. The airflow measurements are preliminary.
+
+  ## 7. CO2 Performance Evaluator and Optimization Algorithm
+
+    The CO2 system acts as the performance evaluator for all three environmental controls.
+  **The fundamental measurement is:**
+  **CO2 Difference = CO2 IN - CO2 OUT**
+  A positive difference means the outgoing air contains less CO2 than the incoming air.
+
+  **For airflow optimization**
+  **Performance Score = Airflow Rate x (CO2 IN - CO2 OUT)**
+  This estimates relative CO2 processing performance but does not independently prove biological update without reliable sensor calibration and background measurements.
+
+  ### How the Algorithm Works
+
+  1. Start at the baseline settings for light, airflow, and cooling
+  2. Compute a CO2 performance score over time using multiple readings and averages
+  3. Change ONE target at a time while keeping the other variables consistent
+  4. Evaluate whether the target change improved the CO2 performance score after allowing the reactor to stabilize
+  5. If performance improves sufficiently, keep the setting and test another. Otherwise, revert and try a different option.
+  6. Track previous scores and repeat, allowing the reactor to adapt to changing conditions.
+
+ The code uses rolling averages, improvement margins, and temperature hysteresis to limit unnecessary adjustments.
+
+ ### Optimization Sequence
+
+ |Stage | Duration |
+  |:---|---:|
+  |Light: LOW, MEDIUM, HIGH |~15 minutes|
+  |Airflow: HIGH, MEDIUM, LOW |~15 minutes|
+  |Fan: ON vs OFF| Up to 120 minutes|
+  |Monitoring pause| 1 minute|
+
+  The sequence repeats automatically. Fan testing is conditional on safe temperatures.
+
+  ### Operating Modes
+
+  Control Mode: Fixed light and airflow settings with temperature monitoring and fan control
+
+  Optimization Mode: Automatically tests and compares operating conditions, retaining settings that meet the programmed improvement criteria. 
+  
+  - This allows the reactor's closed-loop feedback system be compared with fixed and open-loop operation.
+
+  ## 6. Implementation & Results 
+
+  The project was programmed in C++ using Arduino IDE. 
+
+  The repository includes:
+  - testSketch.ino --> initial reactor prototype and sensor integration
+  - finalOptimizationSketch.ino - integrated light, airflow, and cooling optimization system.
+
+
+
+ 
+  
+
+  
+  
+
+  
 
   
   
