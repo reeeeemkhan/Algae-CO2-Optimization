@@ -213,7 +213,11 @@ The program uses temperature hysteresis to prevent constant switching:
 
   The repository includes:
   - testSketch.ino --> initial reactor prototype and sensor integration
-  - finalOptimizationSketch.ino - integrated light, airflow, and cooling optimization system.
+  - finalOptimizationSketch.ino --> integrated light, airflow, and cooling optimization system
+
+    Results are 
+
+
 
 
 
