@@ -216,7 +216,7 @@ The program uses temperature hysteresis to prevent constant switching:
   - finalOptimizationSketch.ino --> integrated light, airflow, and cooling optimization system
 
     The experimental data and 30 minute CO2 averages are documented separately.
-    [View Experimental Results] (results/README.md)
+    [View Experimental Results](results/README.md)
 
 
 
