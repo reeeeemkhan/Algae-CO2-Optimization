@@ -5,7 +5,7 @@ The recovered logs contain 2,194 complete timestamped measurements across two re
 ## Optimization Run 1 --> ArduinoCaptureOpt.txt
 
 | Time(min) | Avg. CO2 in| Avg. CO2 out | Avg. CO2 difference |
-|*--- | ---*| ---*| ---*|
+|:--- | ---:| ---:| ---:|
 | 0-30* | 1443.7 | 1,703.0 | -259.2 |
 | 30-60 | 1120.0 | 1182.6 | -62.6 |
 | 60-90 | 1058.1 | 1051.3 | +6.7 |
